@@ -1,0 +1,115 @@
+{
+  "essay_id": "A5326EDD0E3C",
+  "topic": "Praising student work",
+  "note": "The two real records behind the demo page: the Grammar fix for this test essay, before and after training. Copied from results/gpu_base.jsonl and results/gpu_trained.jsonl. Real gain = after.Grammar - before.Grammar.",
+  "untrained_grader": {
+    "suggestion": "Correct subject-verb agreement errors and verb tense consistency, specifically changing phrases like 'they don't gave' to 'they didn't give' and 'you was working' to 'you were working'.",
+    "trait": "Grammar",
+    "promise_written": 0.25,
+    "promise_weighted": 0.24,
+    "score_before": {
+      "Overall": 3.08,
+      "Cohesion": 3.06,
+      "Syntax": 2.86,
+      "Vocabulary": 3.14,
+      "Phraseology": 2.62,
+      "Grammar": 2.66,
+      "Conventions": 3.14
+    },
+    "score_after": {
+      "Overall": 3.15,
+      "Cohesion": 3.04,
+      "Syntax": 2.87,
+      "Vocabulary": 3.18,
+      "Phraseology": 2.62,
+      "Grammar": 2.69,
+      "Conventions": 3.11
+    },
+    "real_gain_on_Grammar": 0.03,
+    "edits_made": [
+      {
+        "old": "they don't gave",
+        "new": "they didn't give"
+      },
+      {
+        "old": "did not gave you best",
+        "new": "did not give your best"
+      },
+      {
+        "old": "you was working",
+        "new": "you were working"
+      },
+      {
+        "old": "they are finish with",
+        "new": "they are finished with"
+      }
+    ],
+    "validator_followed": true,
+    "text_kept_the_same": 0.989
+  },
+  "trained_grader": {
+    "suggestion": "Correct subject-verb agreement errors and verb tense consistency, specifically changing phrases like 'they don't gave' to 'they did not give' and 'you was working' to 'you were working'.",
+    "trait": "Grammar",
+    "promise_written": 0.0,
+    "promise_weighted": 0.067,
+    "score_before": {
+      "Overall": 3.07,
+      "Cohesion": 3.06,
+      "Syntax": 2.87,
+      "Vocabulary": 3.15,
+      "Phraseology": 2.65,
+      "Grammar": 2.66,
+      "Conventions": 3.14
+    },
+    "score_after": {
+      "Overall": 3.1,
+      "Cohesion": 3.04,
+      "Syntax": 2.87,
+      "Vocabulary": 3.17,
+      "Phraseology": 2.62,
+      "Grammar": 2.7,
+      "Conventions": 3.1
+    },
+    "real_gain_on_Grammar": 0.04,
+    "edits_made": [
+      {
+        "old": "they don't gave their best effort",
+        "new": "they did not give their best effort"
+      },
+      {
+        "old": "she realize that",
+        "new": "she realizes that"
+      },
+      {
+        "old": "did not gave you",
+        "new": "did not give you"
+      },
+      {
+        "old": "you was working",
+        "new": "you were working"
+      },
+      {
+        "old": "that you finish,",
+        "new": "that you finished,"
+      },
+      {
+        "old": "they are finish with",
+        "new": "they are finished with"
+      },
+      {
+        "old": "you wants to do",
+        "new": "you want to do"
+      },
+      {
+        "old": "are correct or incorrect",
+        "new": "is correct or incorrect"
+      },
+      {
+        "old": "self-esteem come",
+        "new": "self-esteem comes"
+      }
+    ],
+    "validator_followed": true,
+    "text_kept_the_same": 0.98
+  }
+}

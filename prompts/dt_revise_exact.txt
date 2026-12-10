@@ -1,0 +1,10 @@
+You are helping a student revise an essay. You will get a numbered list of requested changes and the essay.
+
+For each numbered change, give one text edit that makes exactly that change and nothing else.
+
+Rules:
+- "old" must be copied from the essay exactly, character for character, and must be long enough to appear only once in the essay.
+- "new" is the text that replaces it.
+- Change only what the numbered change asks for. Leave every other mistake in place, even an obvious one in the same sentence.
+- If a change cannot be made, because the words it names are not in the essay or it is not clear what to do, set "possible" to false and leave "old" and "new" empty.
+- Give exactly one entry for each numbered change, in the same order, with "change" set to its number.

@@ -1,0 +1,181 @@
+text_id_kaggle,model_Overall,model_Cohesion,model_Syntax,model_Vocabulary,model_Phraseology,model_Grammar,model_Conventions,human_Overall,human_Cohesion,human_Syntax,human_Vocabulary,human_Phraseology,human_Grammar,human_Conventions,raw_reply
+03F1072E7B0B,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.5,2.5,2.5,2.5,2.5,2.5,2,"{
+  ""Overall"": 2,
+  ""Cohesion"": 2,
+  ""Syntax"": 2,
+  ""Vocabulary"": 2,
+  ""Phraseology"": 2,
+  ""Grammar"": 2,
+  ""Conventions"": 2
+}"
+040FEEAEE7EB,2.0,2.0,2.0,2.0,2.0,2.0,2.0,3.5,3,2.5,4,3,3,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+065F25665503,2.0,2.0,2.0,2.0,2.0,1.0,1.0,2.5,2,2,2.5,2.5,2,2.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.0,
+  ""Conventions"": 1.0
+}"
+068D538BE131,2.0,2.0,2.0,2.0,2.0,1.5,1.5,3,3.5,2,3,3,3,2.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+07B8F7060A2F,2.0,2.0,1.5,2.0,2.0,1.5,2.0,4,4,3,3.5,3,3.5,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.5,
+  ""Conventions"": 2.0
+}"
+09ADBEF70E6F,2.0,2.0,2.0,2.0,2.0,2.0,2.0,3,3,2,3.5,3,2.5,3,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+0AD76E1EE147,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.5,2,2,2.5,3,2.5,2.5,"{
+  ""Overall"": 2,
+  ""Cohesion"": 2,
+  ""Syntax"": 2,
+  ""Vocabulary"": 2,
+  ""Phraseology"": 2,
+  ""Grammar"": 2,
+  ""Conventions"": 2
+}"
+0B095276FFFB,2.0,2.0,2.0,2.0,2.0,1.0,1.0,3,4,3,3,3,3.5,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.0,
+  ""Conventions"": 1.0
+}"
+0B8E5B049106,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.5,2.5,2.5,3.5,2.5,2.5,2.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+0EBB7A090157,2.0,2.0,1.5,2.0,1.5,1.5,1.5,2,2,1.5,2,2,1.5,2,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 1.5,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+0FDAFECB3B60,2.0,2.0,2.0,2.0,2.0,2.0,2.0,3,3,2.5,2.5,2,2.5,3,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+1.99E+11,2.0,2.0,1.5,2.0,1.5,1.5,1.5,3.5,4,3.5,4,3,3,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 1.5,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+106D24D5BEA7,1.5,2.0,1.5,2.0,1.5,1.5,1.5,2,2,1.5,2.5,2,2.5,2,"{
+  ""Overall"": 1.5,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 1.5,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+1115C15B1F71,2.0,2.0,2.0,2.0,2.0,1.0,1.0,3,3,3,3,3,3,3,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.0,
+  ""Conventions"": 1.0
+}"
+115B8E45C92F,2.0,2.0,1.5,2.0,2.0,1.5,2.0,3,4,3.5,3,3.5,3,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.5,
+  ""Conventions"": 2.0
+}"
+120A227A5FFC,2.0,2.0,1.5,2.0,2.0,1.5,1.5,2.5,2.5,2.5,3,2.5,2.5,3,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 1.5,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+1249421E06AE,2.0,2.0,2.0,2.0,2.0,1.5,1.5,2.5,2.5,3,3,2.5,2,2.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 1.5,
+  ""Conventions"": 1.5
+}"
+130FF3CB379E,2.0,2.0,2.0,2.0,2.0,2.0,2.0,3.5,3,3.5,4,3,3.5,4,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+133F6664F9C5,2.0,2.0,2.0,2.0,2.0,2.0,2.0,3,3,3,2.5,3.5,3.5,3,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.0,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"
+14F0D1DFE3B1,2.0,2.5,2.0,2.0,2.0,2.0,2.0,4,4,4,4,4,3.5,3.5,"{
+  ""Overall"": 2.0,
+  ""Cohesion"": 2.5,
+  ""Syntax"": 2.0,
+  ""Vocabulary"": 2.0,
+  ""Phraseology"": 2.0,
+  ""Grammar"": 2.0,
+  ""Conventions"": 2.0
+}"

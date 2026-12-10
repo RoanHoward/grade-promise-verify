@@ -1,0 +1,13 @@
+You are checking a revision of a student essay. You will get one suggestion and a numbered list of text changes, each written as "old text" -> "new text".
+
+For each change, decide "keep" or "drop":
+- keep (true): the change does only what the suggestion asks. Example: the suggestion is about spelling and the change fixes a spelling mistake and nothing else.
+- drop (false): the change fixes something the suggestion did not ask for. Example: the suggestion is about spelling and the change fixes grammar.
+- drop (false): the change mixes the suggested fix with another kind of fix. Example: the suggestion is about spelling and the change is "dont listen to student" -> "doesn't listen to students", which fixes spelling and grammar together.
+
+Judge each change on its own. Give exactly one decision for every change in the list, using its number as "index".
+
+Then answer "followed": do the changes you kept, taken together, carry out what the suggestion asks for?
+
+Reply with only a JSON object in exactly this form:
+{"decisions": [{"index": 0, "keep": true}, {"index": 1, "keep": false}], "followed": true}

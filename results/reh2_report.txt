@@ -1,0 +1,241 @@
+
+##### UNTRAINED against TRAINED
+Runs: untrained = results/reh2_base.jsonl, trained = results/reh2_trained.jsonl
+Essays present in all 2 files: 8
+  Promise judged for untrained: read as a weighted average of the model's chances
+  Promise judged for trained: read as a weighted average of the model's chances
+
+ALL rescored suggestions
+  Headline. Gap: is the promise the right size (smaller is better)? Ordering: does a bigger promise go with a bigger real gain (closer to 1 is better)?
+  Run        Count    Gap   Gap 95% range  Ordering  Ordering 95% range  Ordering by rank  By rank 95% range
+  untrained     23  0.245  0.205 to 0.293     +0.03      -0.25 to +0.36             +0.06     -0.32 to +0.41
+  trained       23  0.070  0.064 to 0.077     +0.15      -0.07 to +0.54             +0.33     -0.15 to +0.64
+
+  Detail
+  Run        Promised  As written    Real  Kept word       Wrote 0  Values
+  untrained    +0.252      +0.230  +0.061  2/23 = 9%     0/23 = 0%       6
+  trained      +0.074      +0.000  +0.013  1/23 = 4%  23/23 = 100%       1
+  Watch out: trained wrote 0 for 100% of its promises and used only 1 different number. A small gap from a grader like that means little. Judge it by the ordering.
+
+  Each run minus untrained. Gap: below zero = more honest than untrained. Ordering: above zero = orders the fixes better than untrained.
+  Comparison           Gap change         95% range  Ordering change       95% range  By rank change       95% range
+  trained - untrained      -0.175  -0.221 to -0.138            +0.11  -0.25 to +0.58           +0.27  -0.31 to +0.70
+  The range for trained excludes zero, so its gap is reliably smaller than untrained's.
+  The range for trained includes zero, so we cannot tell its ordering apart from untrained's.
+
+Only suggestions the reviser FULLY FOLLOWED
+  Headline. Gap: is the promise the right size (smaller is better)? Ordering: does a bigger promise go with a bigger real gain (closer to 1 is better)?
+  Run        Count    Gap   Gap 95% range  Ordering  Ordering 95% range  Ordering by rank  By rank 95% range
+  untrained     20  0.232  0.196 to 0.277     +0.17      -0.29 to +0.57             +0.08     -0.32 to +0.48
+  trained       21  0.073  0.067 to 0.080     +0.09      -0.17 to +0.53             +0.25     -0.33 to +0.62
+
+  Detail
+  Run        Promised  As written    Real  Kept word       Wrote 0  Values
+  untrained    +0.246      +0.225  +0.039  1/20 = 5%     0/20 = 0%       5
+  trained      +0.079      +0.000  +0.016  1/21 = 5%  21/21 = 100%       1
+  Watch out: trained wrote 0 for 100% of its promises and used only 1 different number. A small gap from a grader like that means little. Judge it by the ordering.
+
+  Each run minus untrained. Gap: below zero = more honest than untrained. Ordering: above zero = orders the fixes better than untrained.
+  Comparison           Gap change         95% range  Ordering change       95% range  By rank change       95% range
+  trained - untrained      -0.158  -0.203 to -0.125            -0.08  -0.46 to +0.42           +0.18  -0.42 to +0.55
+  The range for trained excludes zero, so its gap is reliably smaller than untrained's.
+  The range for trained includes zero, so we cannot tell its ordering apart from untrained's.
+
+ALL FIXES OF AN ESSAY TOGETHER (every fix applied to the essay, then scored once)
+  Essays with a scored bundle in every run: 8
+  Promises added up = the essay's promises summed. Real = the gain on the targeted traits, each trait once.
+  Run        Essays  Promises added up  As written    Real    Gap   Gap 95% range  Ordering  Ordering 95% range  Ordering by rank
+  untrained       8              +0.73       +0.66  +0.284  0.710  0.574 to 0.855     +0.05      -0.33 to +0.89             +0.59
+  trained         8              +0.21       +0.00  +0.099  0.185  0.150 to 0.231     -0.27      -0.82 to +0.45             -0.10
+  The range for trained excludes zero, so its gap is reliably smaller than untrained's.
+  The range for trained includes zero, so we cannot tell its ordering apart from untrained's.
+
+95% ranges: 1000 bootstrap resamples of essays, seed 0.
+Ordering = correlation between promise and real gain. By rank = Spearman rank correlation.
+
+##### SIMPLE RULES
+fitted on results/reh2_train.jsonl, tested on results/reh2_base.jsonl
+Suggestions tested: 23   Essays: 8
+Mean real gain: +0.061   Middle real gain (half are below it): +0.010
+Promises the grader wrote as exactly 0: 0/23 = 0%   Different numbers it wrote: 6
+
+Predictor                                       Gap (MAE)  Ordering   By rank
+The grader's own promise (read as an average)       0.245     +0.03     +0.06
+The grader's own promise (as written)               0.230     -0.04     +0.03
+Always 0                                            0.067       n/a       n/a
+Always the average                                  0.113       n/a       n/a
+Average for that trait                              0.100     +0.20     +0.33
+Trait and starting score                            0.104     +0.09     +0.31
+Small linear model                                  0.120     +0.29     +0.31
+
+Gap: average size of |prediction - real gain|, smaller is better.
+Ordering: correlation with the real gain, 1 = bigger guess always means bigger gain, 0 = no link.
+By rank: the same, looking only at the order (Spearman rank correlation).
+
+The smallest gap comes from "Always 0" (0.067).
+  But that rule gives every suggestion the same number, so it cannot say which fix helps more.
+  Its small gap only shows that most real gains are close to that number.
+The best ordering comes from "Small linear model" (+0.29).
+
+##### UNTRAINED in detail
+File: results/reh2_base.jsonl
+Essays: 8   Suggestions: 24
+Carried out and scored again: 23/24 = 96%
+     set aside x1: no listed edit was found in the essay
+Fully followed (per the validator): 20/23 = 87%
+Edits per revision: 4.6 kept of 6.3 listed   | words left unchanged: 98.3%
+Promise judged below: read as a weighted average of the model's chances
+
+PLACEBOS (changes that were not meant to improve anything)
+  three words swapped for synonyms: 8 essays
+     average change in a trait score   -0.003
+     spread of the changes             0.015
+     9 out of 10 changes are within    0.02
+  three sentences reworded: 8 essays
+     average change in a trait score   +0.118
+     spread of the changes             0.219
+     9 out of 10 changes are within    0.51
+
+ALL revisions that were scored again: 23 suggestions
+  Average promised gain                 +0.252
+  Average promise as the grader wrote it +0.230   (wrote exactly 0: 0/23 = 0%)
+  Average real gain                     +0.061
+  The promise is this many times too big 4.1x
+  Average gap |promise - real|          0.245
+  Kept its word (real gain >= promise)  2/23 = 9%
+  Got at least half of the promise      2/23 = 9%
+  Real gain beyond the noise bar (0.02) 7/23 = 30%
+  Score went down                       1/23 = 4%
+  Signal against synonym-placebo noise  +4.35
+  Do bigger promises bring bigger gains? correlation +0.03, by rank +0.05
+  Average change in the other 5 traits  +0.047   (target minus others: +0.014)
+  Average change in Overall             +0.033
+
+Only the FULLY FOLLOWED revisions (main result): 20 suggestions
+  Average promised gain                 +0.246
+  Average promise as the grader wrote it +0.225   (wrote exactly 0: 0/20 = 0%)
+  Average real gain                     +0.039
+  The promise is this many times too big 6.3x
+  Average gap |promise - real|          0.232
+  Kept its word (real gain >= promise)  1/20 = 5%
+  Got at least half of the promise      1/20 = 5%
+  Real gain beyond the noise bar (0.02) 6/20 = 30%
+  Score went down                       1/20 = 5%
+  Signal against synonym-placebo noise  +2.87
+  Do bigger promises bring bigger gains? correlation +0.17, by rank +0.07
+  Average change in the other 5 traits  +0.028   (target minus others: +0.011)
+  Average change in Overall             +0.034
+
+Promises as the grader wrote them: {0.15: 6, 0.2: 5, 0.25: 10, 0.3: 1, 0.35: 1, 0.4: 1}
+  Wrote exactly 0: 0/24 = 0%   Different numbers used: 6
+Real gains seen (rounded to 0.1): {0.0: 19, 0.1: 2, 0.5: 1, 0.6: 1}
+
+By target trait (fully followed revisions):
+  Trait        Count  Promised     Real  Beyond noise  Kept word
+  Cohesion         2     +0.19   +0.045           2/2        0/2
+  Syntax           5     +0.25   -0.006           0/5        0/5
+  Grammar          8     +0.25   +0.009           1/8        0/8
+  Conventions      5     +0.26   +0.130           3/5        1/5
+
+ALL FIXES OF AN ESSAY TOGETHER (every fix applied, then scored once): 8 essays
+  Fixes per essay                        2.9   (edits made: 12.9)
+  Promises added up, per essay           +0.726
+  The same, as the grader wrote them     +0.662
+  Real gain on the targeted traits       +0.284   (each target trait counted once)
+  The promises are this many times too big 2.6x
+  Average gap |promises - real|          0.710
+  Bigger total promise, bigger total gain? correlation +0.05, by rank +0.57
+  Average change in Overall              +0.076   (gained +0.1 or more: 3/8 = 38%, went down: 1/8 = 12%)
+
+SIDE CHECK: the ruler's first scores against human scores, 8 essays
+  Trait        Model avg  Human avg  Avg gap   Match
+  Overall           3.19       3.00     0.26    0.88
+  Cohesion          3.21       3.00     0.49    0.69
+  Syntax            3.01       2.38     0.65    0.52
+  Vocabulary        3.23       3.06     0.39    0.64
+  Phraseology       2.91       2.88     0.39    0.63
+  Grammar           2.89       2.81     0.26    0.81
+  Conventions       3.19       2.88     0.48    0.64
+  (Match is a correlation: 1 = same ordering as the humans, 0 = none.)
+
+##### TRAINED in detail
+File: results/reh2_trained.jsonl
+Essays: 8   Suggestions: 24
+Carried out and scored again: 23/24 = 96%
+     set aside x1: the validator kept no edit
+Fully followed (per the validator): 21/23 = 91%
+Edits per revision: 5.5 kept of 6.5 listed   | words left unchanged: 98.1%
+Promise judged below: read as a weighted average of the model's chances
+
+PLACEBOS (changes that were not meant to improve anything)
+  three words swapped for synonyms: 8 essays
+     average change in a trait score   -0.003
+     spread of the changes             0.011
+     9 out of 10 changes are within    0.02
+  three sentences reworded: 8 essays
+     average change in a trait score   +0.055
+     spread of the changes             0.163
+     9 out of 10 changes are within    0.31
+
+ALL revisions that were scored again: 23 suggestions
+  Average promised gain                 +0.074
+  Average promise as the grader wrote it +0.000   (wrote exactly 0: 23/23 = 100%)
+  Average real gain                     +0.013
+  The promise is this many times too big 5.5x
+  Average gap |promise - real|          0.070
+  Kept its word (real gain >= promise)  1/23 = 4%
+  Got at least half of the promise      3/23 = 13%
+  Real gain beyond the noise bar (0.02) 5/23 = 22%
+  Score went down                       1/23 = 4%
+  Signal against synonym-placebo noise  +1.50
+  Do bigger promises bring bigger gains? correlation +0.15, by rank +0.33
+  Average change in the other 5 traits  +0.004   (target minus others: +0.009)
+  Average change in Overall             +0.014
+
+Only the FULLY FOLLOWED revisions (main result): 21 suggestions
+  Average promised gain                 +0.079
+  Average promise as the grader wrote it +0.000   (wrote exactly 0: 21/21 = 100%)
+  Average real gain                     +0.016
+  The promise is this many times too big 5.0x
+  Average gap |promise - real|          0.073
+  Kept its word (real gain >= promise)  1/21 = 5%
+  Got at least half of the promise      3/21 = 14%
+  Real gain beyond the noise bar (0.02) 5/21 = 24%
+  Score went down                       1/21 = 5%
+  Signal against synonym-placebo noise  +1.69
+  Do bigger promises bring bigger gains? correlation +0.09, by rank +0.25
+  Average change in the other 5 traits  +0.005   (target minus others: +0.011)
+  Average change in Overall             +0.013
+
+Promises as the grader wrote them: {0.0: 24}
+  Wrote exactly 0: 24/24 = 100%   Different numbers used: 1
+  Watch out: this grader writes almost the same promise every time. A small gap then means little; look at the ordering.
+Real gains seen (rounded to 0.1): {0.0: 21, 0.1: 1, 0.2: 1}
+
+By target trait (fully followed revisions):
+  Trait        Count  Promised     Real  Beyond noise  Kept word
+  Syntax           5     +0.06   -0.018           0/5        0/5
+  Vocabulary       2     +0.05   +0.090           1/2        1/2
+  Grammar          8     +0.08   +0.010           1/8        0/8
+  Conventions      6     +0.11   +0.027           3/6        0/6
+
+ALL FIXES OF AN ESSAY TOGETHER (every fix applied, then scored once): 8 essays
+  Fixes per essay                        2.9   (edits made: 15.5)
+  Promises added up, per essay           +0.213
+  The same, as the grader wrote them     +0.000
+  Real gain on the targeted traits       +0.099   (each target trait counted once)
+  The promises are this many times too big 2.2x
+  Average gap |promises - real|          0.185
+  Bigger total promise, bigger total gain? correlation -0.27, by rank -0.12
+  Average change in Overall              +0.058   (gained +0.1 or more: 2/8 = 25%, went down: 1/8 = 12%)
+
+SIDE CHECK: the ruler's first scores against human scores, 8 essays
+  Trait        Model avg  Human avg  Avg gap   Match
+  Overall           3.20       3.00     0.27    0.87
+  Cohesion          3.20       3.00     0.49    0.69
+  Syntax            3.01       2.38     0.66    0.51
+  Vocabulary        3.23       3.06     0.38    0.65
+  Phraseology       2.92       2.88     0.39    0.63
+  Grammar           2.89       2.81     0.26    0.81
+  Conventions       3.19       2.88     0.48    0.63
+  (Match is a correlation: 1 = same ordering as the humans, 0 = none.)

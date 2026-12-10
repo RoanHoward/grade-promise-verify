@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade, Promise, Verify: demo</title>
+<!--
+  One-minute demo for CS224V. Everything shown comes from the real run of Dec 1-2, 2026:
+  essay A5326EDD0E3C of the 200 test essays (results/gpu_base.jsonl and results/gpu_trained.jsonl).
+
+  Keys:  Right arrow / Space / click = next      Left arrow = back
+         P = play by itself, timed to the script (60 seconds)      R = back to the start
+         T = show or hide the thin time bar at the bottom
+  Open demo.html#3 to jump straight to step 3 (steps go from 0 to 6).
+-->
+<style>
+  :root {
+    --red: #8C1515; --sand: #D2C295; --ink: #111; --grey: #5d6470; --line: #d9dbe0;
+    --blue: #1F77B4; --orange: #E8862A; --paper: #fbfaf7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1b1b1d; color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  /* The stage keeps a 16:9 shape and fills the window. All sizes follow its width. */
+  .stage { position: absolute; inset: 0; margin: auto; background: #fff; overflow: hidden;
+    width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); font-size: min(1.25vw, 2.222vh); }
+  section { position: absolute; inset: 0; display: none; padding: 3.2em 4em 3em; }
+  section.on { display: block; }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 0.9em; background: var(--red); }
+  .tag { position: absolute; right: 4em; bottom: 1.6em; font-size: 0.85em; color: var(--grey); }
+  h1 { font-size: 3.4em; line-height: 1.08; margin: 0 0 0.35em; color: var(--red); letter-spacing: -0.01em; }
+  h2 { font-size: 2.1em; margin: 0 0 0.7em; color: var(--red); }
+  .lead { font-size: 2.05em; line-height: 1.3; max-width: 30em; }
+  .lead b { color: var(--red); }
+  .quote { margin-top: 1.1em; font-size: 2.3em; line-height: 1.25; padding: 0.6em 0.9em; background: var(--paper);
+    border-left: 0.22em solid var(--sand); max-width: 23em; }
+  .names { margin-top: 2.2em; font-size: 1.25em; color: var(--grey); }
+  .blue { color: var(--blue); font-weight: 700; } .orange { color: var(--orange); font-weight: 700; }
+
+  .cols { display: grid; grid-template-columns: 1.02fr 1fr; gap: 2.6em; height: calc(100% - 4.4em); }
+  .essay { background: var(--paper); border: 1px solid var(--line); border-radius: 0.5em; padding: 1.3em 1.5em; }
+  .essay .meta { font-size: 0.95em; color: var(--grey); margin-bottom: 0.9em; }
+  .essay p { font-family: Georgia, "Times New Roman", serif; font-size: 1.5em; line-height: 1.5; margin: 0 0 0.9em; }
+  .err { background: #fde3df; border-bottom: 0.12em solid #d6543f; border-radius: 0.15em; padding: 0 0.12em; }
+  .err.fixed { background: #dff1e3; border-bottom-color: #3f9b56; }
+  .scoreline { margin-top: 0.6em; font-size: 1.25em; color: var(--grey); }
+  .scoreline b { color: var(--ink); }
+
+  .flow { display: flex; flex-direction: column; gap: 0.85em; }
+  .card { border: 1px solid var(--line); border-radius: 0.5em; padding: 0.85em 1.1em; background: #fff;
+    opacity: 0; transform: translateY(0.6em); transition: opacity .45s ease, transform .45s ease; }
+  .card.show { opacity: 1; transform: none; }
+  .who { display: inline-block; font-size: 0.9em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #fff; background: var(--ink); border-radius: 0.3em; padding: 0.18em 0.6em; margin-bottom: 0.45em; }
+  .who.light { background: var(--grey); }
+  .who small { font-weight: 400; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+  .card .say { font-size: 1.42em; line-height: 1.3; }
+  .big { font-size: 1.5em; }
+
+  .bars { margin-top: 0.3em; }
+  .bar { display: grid; grid-template-columns: 7.2em 1fr; align-items: center; gap: 0.7em; font-size: 1.3em; margin: 0.38em 0; }
+  .bar .track { height: 1.35em; position: relative; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0.2em; width: 0; transition: width .7s ease; }
+  .bar .val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 700; padding-left: 0.4em; white-space: nowrap; }
+  .fill.p { background: var(--blue); } .fill.r { background: var(--orange); }
+  .verdict { margin-top: 0.5em; font-size: 1.55em; font-weight: 700; color: var(--red); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4em; }
+  .panel { border: 1px solid var(--line); border-radius: 0.5em; padding: 1.2em 1.4em 1.3em; background: #fff; font-size: 1.14em;
+    opacity: 0; transition: opacity .5s ease; }
+  .panel.show { opacity: 1; }
+  .panel h3 { margin: 0 0 0.2em; font-size: 1.6em; }
+  .panel .sub { color: var(--grey); font-size: 1.05em; margin-bottom: 0.8em; }
+  .grp { margin-top: 0.9em; } .grp .label { font-size: 1.15em; font-weight: 700; margin-bottom: 0.1em; }
+  .grp.dim { opacity: 0.45; }
+  .note { margin-top: 0.9em; font-size: 0.98em; color: var(--grey); }
+  .takeaway { margin-top: 1.1em; font-size: 1.75em; font-weight: 700; }
+
+  .limit { font-size: 2.0em; line-height: 1.32; max-width: 31em; }
+  .limit + .limit { margin-top: 0.9em; }
+  .pill { display: inline-block; font-size: 0.62em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    background: var(--sand); color: var(--red); border-radius: 0.3em; padding: 0.2em 0.6em; vertical-align: middle; margin-right: 0.5em; }
+
+  .time { position: absolute; left: 0; bottom: 0; height: 0.28em; background: var(--red); width: 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- step 0: the problem -->
+  <section data-steps="0">
+    <div class="band"></div>
+    <h1>Grade, Promise, Verify</h1>
+    <div class="lead">An AI grader tells a student:</div>
+    <div class="quote">&ldquo;Fix this, and your score will rise by <span class="blue">this much</span>.&rdquo;</div>
+    <div class="lead" style="margin-top:1.1em">This promise is rarely verified. <b>We measure whether the grader keeps it.</b></div>
+    <div class="names">Haseeb Ismail and Roan Howard &nbsp;&middot;&nbsp; Stanford CS224V, Fall 2026</div>
+  </section>
+
+  <!-- steps 1 to 3: one real essay, untrained grader -->
+  <section data-steps="1 2 3">
+    <div class="band"></div>
+    <h2>One real essay, before training</h2>
+    <div class="cols">
+      <div class="essay">
+        <div class="meta">ELLIPSE test essay &middot; English language learner &middot; topic: praising student work</div>
+        <p>&hellip; When you praise student's work you make them think that they did a really good job. But you think that
+          <span class="err" data-fix="they didn't give">they don't gave</span> their best effort &hellip;</p>
+        <p>&hellip; she will praise you and esteem you for your work, but she realize that you
+          <span class="err" data-fix="did not give your best">did not gave you best</span> effort while
+          <span class="err" data-fix="you were working">you was working</span>. &hellip;</p>
+        <div class="scoreline">Grader's Grammar score: <b>2.66</b> out of 5<span data-from="3"> &nbsp;&rarr;&nbsp; <b>2.69</b> after the fix</span></div>
+      </div>
+      <div class="flow">
+        <div class="card" data-from="1">
+          <span class="who">1 &nbsp;Grader <small>&middot; Qwen3.5-9B</small></span>
+          <div class="say">&ldquo;Correct the verb errors, like <i>they don't gave</i> and <i>you was working</i>.&rdquo;<br>
+            Promise: Grammar <span class="blue big">+0.25</span></div>
+        </div>
+        <div class="card" data-from="2">
+          <span class="who light">2 &nbsp;Reviser <small>&middot; Claude Haiku 5.5</small></span>
+          <div class="say">Applies only that fix: 4 small edits. It never sees the scores or the promise.</div>
+        </div>
+        <div class="card" data-from="3">
+          <span class="who">3 &nbsp;Same grader, blind</span>
+          <div class="say">Scores the revised essay again, without seeing the fix or the promise.</div>
+          <div class="bars">
+            <div class="bar"><span>Promise</span><div class="track"><div class="fill p" data-w="0.25"></div><span class="val blue" data-v="+0.25"></span></div></div>
+            <div class="bar"><span>Real gain</span><div class="track"><div class="fill r" data-w="0.03"></div><span class="val orange" data-v="+0.03"></span></div></div>
+          </div>
+          <div class="verdict">It promised 8 times too much.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- steps 4 and 5: after training -->
+  <section data-steps="4 5">
+    <div class="band"></div>
+    <h2>After fine-tuning the grader on its own measured gains</h2>
+    <div class="two">
+      <div class="panel" data-from="4">
+        <h3>The same essay, the same fix</h3>
+        <div class="sub">Grammar: &ldquo;correct the verb errors&rdquo;</div>
+        <div class="grp dim">
+          <div class="label">Before training</div>
+          <div class="bar"><span>Promise</span><div class="track"><div class="fill p" data-w="0.25"></div><span class="val blue" data-v="+0.25"></span></div></div>
+          <div class="bar"><span>Real gain</span><div class="track"><div class="fill r" data-w="0.03"></div><span class="val orange" data-v="+0.03"></span></div></div>
+        </div>
+        <div class="grp">
+          <div class="label">After training</div>
+          <div class="bar"><span>Promise</span><div class="track"><div class="fill p" data-w="0.07"></div><span class="val blue" data-v="+0.07"></span></div></div>
+          <div class="bar"><span>Real gain</span><div class="track"><div class="fill r" data-w="0.04"></div><span class="val orange" data-v="+0.04"></span></div></div>
+        </div>
+        <div class="note">The trained promise is the weighted reading of the grader's answer. The number it wrote was 0.00.</div>
+      </div>
+      <div class="panel" data-from="5">
+        <h3>All 200 test essays</h3>
+        <div class="sub">Average over about 590 fixes, essays never used in training</div>
+        <div class="grp dim">
+          <div class="label">Before training</div>
+          <div class="bar"><span>Promise</span><div class="track"><div class="fill p" data-w="0.266"></div><span class="val blue" data-v="+0.27"></span></div></div>
+          <div class="bar"><span>Real gain</span><div class="track"><div class="fill r" data-w="0.074"></div><span class="val orange" data-v="+0.07"></span></div></div>
+        </div>
+        <div class="grp">
+          <div class="label">After training</div>
+          <div class="bar"><span>Promise</span><div class="track"><div class="fill p" data-w="0.075"></div><span class="val blue" data-v="+0.08"></span></div></div>
+          <div class="bar"><span>Real gain</span><div class="track"><div class="fill r" data-w="0.077"></div><span class="val orange" data-v="+0.08"></span></div></div>
+        </div>
+        <div class="takeaway">The promise now matches the real gain.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- step 6: the limit and what is next -->
+  <section data-steps="6">
+    <div class="band"></div>
+    <h2>What we have not shown yet</h2>
+    <div class="limit"><span class="pill">Limit</span>A simple formula that sees only the trait and the starting scores ranks fixes
+      just as well: <b>75%</b> against the grader's <b>72%</b>.</div>
+    <div class="limit"><span class="pill">Next</span>Test whether the grader truly knows its own fixes, on cases the formula cannot tell apart.</div>
+    <div class="names">Grade, Promise, Verify &nbsp;&middot;&nbsp; Haseeb Ismail and Roan Howard</div>
+  </section>
+
+  <div class="time" id="time"></div>
+</div>
+
+<script>
+(function () {
+  var LAST = 6;
+  // When each step starts if the page plays by itself (seconds). The last number is the end.
+  var CUES = [0, 10, 18, 25, 32, 41, 50, 60];
+  var MAX = 0.36;                       // a bar this long means +0.30
+  var step = 0, playing = null, t0 = 0;
+  var sections = [].slice.call(document.querySelectorAll('section'));
+  var timeBar = document.getElementById('time');
+
+  function show(n) {
+    step = Math.max(0, Math.min(LAST, n));
+    sections.forEach(function (s) {
+      var mine = s.getAttribute('data-steps').split(' ').map(Number);
+      s.classList.toggle('on', mine.indexOf(step) >= 0);
+    });
+    [].forEach.call(document.querySelectorAll('[data-from]'), function (el) {
+      var on = step >= Number(el.getAttribute('data-from'));
+      if (el.classList.contains('card') || el.classList.contains('panel')) el.classList.toggle('show', on);
+      else el.classList.toggle('hidden', !on);
+      // bars inside grow when their card or panel appears
+      [].forEach.call(el.querySelectorAll('.fill'), function (f) {
+        var w = on ? (Number(f.getAttribute('data-w')) / MAX * 100) : 0;
+        f.style.width = w + '%';
+        var v = f.parentNode.querySelector('.val');
+        if (v) { v.textContent = on ? v.getAttribute('data-v') : ''; v.style.left = w + '%'; }
+      });
+    });
+    // the reviser's edits appear in the essay from step 2
+    [].forEach.call(document.querySelectorAll('.err'), function (e) {
+      if (!e.getAttribute('data-old')) e.setAttribute('data-old', e.textContent);
+      var fixed = step >= 2;
+      e.textContent = fixed ? e.getAttribute('data-fix') : e.getAttribute('data-old');
+      e.classList.toggle('fixed', fixed);
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + step);
+  }
+
+  function stop() { if (playing) { cancelAnimationFrame(playing); playing = null; } }
+  function play() {
+    stop(); show(0); t0 = performance.now();
+    (function tick() {
+      var t = (performance.now() - t0) / 1000;
+      timeBar.style.width = Math.min(100, t / CUES[CUES.length - 1] * 100) + '%';
+      var s = 0; for (var i = 0; i <= LAST; i++) if (t >= CUES[i]) s = i;
+      if (s !== step) show(s);
+      if (t < CUES[CUES.length - 1]) playing = requestAnimationFrame(tick); else playing = null;
+    })();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { stop(); show(step + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { stop(); show(step - 1); e.preventDefault(); }
+    else if (k === 'p' || k === 'P') play();
+    else if (k === 'r' || k === 'R') { stop(); timeBar.style.width = '0'; show(0); }
+    else if (k === 't' || k === 'T') timeBar.classList.toggle('hidden');
+  });
+  document.getElementById('stage').addEventListener('click', function () { stop(); show(step + 1); });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isNaN(start) ? 0 : start);
+})();
+</script>
+</body>
+</html>

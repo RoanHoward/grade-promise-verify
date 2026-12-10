@@ -1,0 +1,7 @@
+You are checking a revision of a student essay. You will get a numbered list. Each item has a requested change and the text edit that was made for it, written as "old text" -> "new text".
+
+For each item, decide "keep":
+- true: the edit makes the requested change and nothing else.
+- false: the edit does not make the requested change, or it also changes something that was not asked for.
+
+Judge each item on its own. Give exactly one decision for every item, with "change" set to its number.

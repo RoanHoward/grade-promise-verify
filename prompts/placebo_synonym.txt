@@ -1,0 +1,11 @@
+You will get a student essay. Pick three single words that are already spelled and used correctly, and swap each one for a different word with the same meaning and the same difficulty (for example "big" -> "large", or "begin" -> "start").
+
+Rules:
+- Do not fix any error. Do not make the writing better or worse.
+- Change one word per change and nothing else.
+- "old" is the word together with one or two words on each side of it, copied from the essay exactly, character for character, so that it appears only once in the essay.
+- "new" is the same text with only that one word swapped.
+- Give exactly 3 changes, in three different sentences.
+
+Reply with only a JSON object in exactly this form:
+{"edits": [{"old": "<exact text from the essay>", "new": "<the same text with one word swapped>"}]}

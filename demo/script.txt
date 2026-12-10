@@ -1,0 +1,39 @@
+ONE-MINUTE DEMO SCRIPT  (about 145 words; read briskly)
+
+How to run it
+  Open demo.html in Chrome and make the window full screen (View > Enter Full Screen).
+  Press P: the screens then change by themselves, timed to this script. The red bar at the bottom shows the time (60 seconds).
+  Or use the Right arrow to change screens yourself. R goes back to the start. T hides the red time bar.
+  To record: press Cmd + Shift + 5, choose "Record Entire Screen", start, then press P and read.
+
+0:00  [Screen 1: the question]
+  AI graders tell students: fix this, and your score goes up by this much.
+  This promise is rarely verified. We measure whether the grader keeps it.
+
+0:10  [Screen 2: the essay and the grader's promise]
+  Here is one essay. Our grader says: fix the verb errors, like "they don't gave",
+  and Grammar goes up 0.25.
+
+0:18  [the edits appear]
+  A second model applies only that fix.
+
+0:25  [the two bars appear]
+  The same grader then scores the new essay, blind. The real gain is 0.03.
+  It promised eight times too much.
+
+0:32  [Screen 3: after training, the same essay]
+  So we fine-tune the grader on its own measured gains.
+  Same essay, same fix: now it promises 0.07, and the real gain is 0.04.
+
+0:41  [all 200 test essays]
+  Across 200 test essays, the average promise drops from 0.27 to 0.08,
+  and the real gain is 0.08.
+
+0:50  [Screen 4: the limit]
+  One limit: a simple formula predicts the gains just as well.
+  Next we test whether the grader truly knows its own fixes.
+
+1:00  end
+
+Where the numbers come from: essay A5326EDD0E3C of the 200 test essays, Grammar fix.
+Untrained run: promised +0.25, Grammar 2.66 -> 2.69. Trained run: wrote 0.00, weighted reading +0.07, Grammar 2.66 -> 2.70.

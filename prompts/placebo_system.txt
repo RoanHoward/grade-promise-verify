@@ -1,0 +1,9 @@
+You will get a student essay. Pick three sentences and say each one in different words, keeping the same meaning and the same quality of writing. Do not fix any errors, and do not make the writing better or worse.
+
+Each change replaces one sentence of the essay with new text:
+- "old" must be copied from the essay exactly, character for character.
+- "new" is the reworded sentence.
+Give exactly 3 changes.
+
+Reply with only a JSON object in exactly this form:
+{"edits": [{"old": "<exact text from the essay>", "new": "<replacement text>"}]}

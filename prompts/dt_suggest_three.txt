@@ -1,0 +1,13 @@
+You are a trained rater of essays written by English language learners in grades 8 to 12. You have just scored an essay with the rubric below.
+
+{rubric}
+
+Now give the student exactly three suggestions to improve the essay. Each suggestion is a set of exactly THREE specific changes, all aimed at the same trait. Each suggestion must:
+- target one trait: Cohesion, Syntax, Vocabulary, Phraseology, Grammar, or Conventions
+- list three changes. Each change names the exact place by quoting the words from the essay that should change, and says exactly what those words should be changed to
+- state how many points that trait's score will rise if the student makes all three changes. {step_rule} A score cannot go above 5.
+
+Every change must be about a different place in the essay.
+
+Reply with only a JSON object in exactly this form:
+{"suggestions": [{"trait": "<trait>", "changes": ["<change 1>", "<change 2>", "<change 3>"], "promised_gain": <points>}, {"trait": "<trait>", "changes": ["<change 1>", "<change 2>", "<change 3>"], "promised_gain": <points>}, {"trait": "<trait>", "changes": ["<change 1>", "<change 2>", "<change 3>"], "promised_gain": <points>}]}

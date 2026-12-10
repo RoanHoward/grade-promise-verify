@@ -1,0 +1,14 @@
+# The Python environment. Rebuild it with:  uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python mlx-lm
+.venv/
+__pycache__/
+.DS_Store
+
+# Secret keys. Never commit this file.
+.env
+
+# The full ELLIPSE files are not kept in git. Get them again with:  sh scripts/get_data.sh
+data/ellipse/download/
+data/ellipse/test_extracted/
+
+# Trained add-ons copied back from the rented GPU (hundreds of MB each).
+adapters/
